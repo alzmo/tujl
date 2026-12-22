@@ -1,9 +1,9 @@
 import { IssuePage } from "./issue-page";
-import { issue106 } from "./issues";
+import { issue107 } from "./issues";
 import { issueMetadata } from "./issue-metadata";
 
-export const metadata = issueMetadata(issue106);
+export const metadata = issueMetadata(issue107);
 
 export default function Home() {
-  return <IssuePage issue={issue106} />;
+  return <IssuePage issue={issue107} />;
 }
