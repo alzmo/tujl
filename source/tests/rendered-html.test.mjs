@@ -10,9 +10,9 @@ async function render(path = "/") {
 }
 
 test("all editions render with bilingual content, record metadata and promotion", async () => {
-  for (let n = 1; n <= 116; n++) {
+  for (let n = 1; n <= 117; n++) {
     const number = String(n).padStart(3, "0");
-    const response = await render(n === 116 ? "/" : "/issues/" + number);
+    const response = await render(n === 117 ? "/" : "/issues/" + number);
     assert.equal(response.status, 200);
     const html = await response.text();
     assert.match(html, new RegExp("<title>TUJL " + number));
@@ -36,12 +36,12 @@ test("private-memory handlers retain authentication checks", async () => {
 
 test("latest edition has five distinct primary-source entries and complete archive links", async () => {
   const html = await (await render()).text();
-  assert.match(html, /2026-12-31/);
+  assert.match(html, /2027-01-01/);
   assert.equal((html.match(/class="story"/g) ?? []).length, 5);
   const sources = [...html.matchAll(/class="source-link" href="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(new Set(sources).size, 5);
   assert.ok(sources.every((url) => url.startsWith("https://")));
-  for (let n = 1; n < 116; n++) {
+  for (let n = 1; n < 117; n++) {
     assert.ok(html.includes('href="/issues/' + String(n).padStart(3, "0") + '"'));
   }
   assert.match(html, /aria-labelledby="briefing-title"/);
@@ -75,8 +75,8 @@ test("desktop content reserves a clear lane for the fixed promotion", async () =
 });
 
 test("new edition preserves yesterday and avoids repeated sources", async () => {
-  const previous = await (await render("/issues/115")).text();
-  assert.match(previous, /2026-12-30/);
+  const previous = await (await render("/issues/116")).text();
+  assert.match(previous, /2026-12-31/);
   assert.match(previous, /Opik/);
   const current = await (await render()).text();
   const links = (html) => [...html.matchAll(/class="source-link" href="([^"]+)"/g)].map((m) => m[1]);
@@ -100,10 +100,10 @@ test("small metadata has readable contrast and mobile promotion stays labelled",
 
 test("latest edition distinguishes official reports, date boundaries and editorial judgment", async () => {
   const html = await (await render()).text();
-  assert.match(html, /12月30日09:55/);
   assert.match(html, /12月31日09:55/);
+  assert.match(html, /1月1日09:55/);
   assert.match(html, /Our editorial view/);
-  for (const term of ["2.5.24", "OPIK-9995", "Senpex", "New Math Data", "v3.77.0", "gpt-6.2-cyber", "prompt_cache_breakpoint", "phoenix-evals@2.10.0", "DECISION", "isDecisionModel", "HyperPod", "tensor parallelism", "CreateAIRecommendationJob"]) {
+  for (const term of ["v1.3.0", "GLM-5.4", "persistent disk prompt cache", "v0.36.0", "MiniCPM-o 5.5", "Vidu S3", "1.45", "131K", "5.2.0", "Xavier", "4.108.0", "Playground"]) {
     assert.ok(html.includes(term), term);
   }
 });
@@ -117,20 +117,20 @@ test("latest briefing remains focused on technical and research topics", async (
 
 test("latest source timestamps fit the edition window and all source URLs are new", async () => {
   const source = await readFile(new URL("../app/issues.ts", import.meta.url), "utf8");
-  const match = source.match(/export const issue116: Issue = ([\s\S]+?);\n\n/);
+  const match = source.match(/export const issue117: Issue = ([\s\S]+?);\n\n/);
   assert.ok(match);
   const issue = JSON.parse(match[1]);
   const start = Date.parse(issue.windowStart), end = Date.parse(issue.windowEnd);
-  assert.equal(issue.windowStart, "2026-12-30T01:55:00Z");
-  assert.equal(issue.windowEnd, "2026-12-31T01:55:00Z");
+  assert.equal(issue.windowStart, "2026-12-31T01:55:00Z");
+  assert.equal(issue.windowEnd, "2027-01-01T01:55:00Z");
   assert.ok(end > start);
   assert.equal(end - start, 24 * 60 * 60 * 1000);
-  const historical = source.slice(source.indexOf("export const issue115: Issue ="));
+  const historical = source.slice(source.indexOf("export const issue116: Issue ="));
   for (const story of issue.stories) {
     assert.ok(story.publishedAt, story.href);
     assert.ok(!historical.includes(story.href), story.href);
     const published = Date.parse(story.publishedAt);
     assert.ok(published > start && published <= end, story.href);
   }
-  assert.equal((source.match(/export const issue\d{3}: Issue =/g) ?? []).length, 116);
+  assert.equal((source.match(/export const issue\d{3}: Issue =/g) ?? []).length, 117);
 });
