@@ -1,3 +1,77 @@
+export const issue117: Issue = {
+  "number": "117",
+  "date": "2027-01-01",
+  "readingTime": "约 6 分钟",
+  "windowStart": "2026-12-31T01:55:00Z",
+  "windowEnd": "2027-01-01T01:55:00Z",
+  "heading": "新年第一天：本地推理、实时多模态与缓存复用",
+  "noteTitle": "事实与判断分开",
+  "noteZh": "本期收录北京时间 2026 年12月31日09:55之后至 2027 年1月1日09:55（含）期间发布的五则 AI 技术更新。时间均以各项目 GitHub 发布记录的 published_at 为准，并与往期来源链接核对，未重复使用。每则将发布方披露的事实与编者判断分开。",
+  "noteEn": "This edition covers five AI technology updates released after 09:55 Beijing time on December 31, 2026, and up to and including 09:55 on January 1, 2027. Times are based on the published_at field of each project's GitHub release, and none of these source links appeared in previous editions. Each item separates what the publisher reported from our editorial judgment.",
+  "stories": [
+    {
+      "index": "01",
+      "label": "本地推理 / Local inference",
+      "source": "llama.cpp · GitHub Release",
+      "date": "2026.12.31 22:33:09 · 北京时间 / UTC+8",
+      "publishedAt": "2026-12-31T14:33:09Z",
+      "zhTitle": "llama.cpp v1.3.0 新增多款模型支持，并加入持久化提示缓存",
+      "enTitle": "llama.cpp v1.3.0 adds models and a persistent prompt cache",
+      "href": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0",
+      "zh": "事实：llama.cpp v1.3.0 新增 Aion Instruct、GLM-5.4、MiniCPM-o 5.5、Granite Docling V2 等模型的支持。MoE 缓存新增基于磁盘的主机层、预热和自动适配；服务端新增持久化磁盘提示缓存，可设置缓存大小和最小 token 数。该版本还用专用的 BPE 预分词引擎替换 std::regex，并将 ggml 更新到 v1.4.0。 编者判断：在内存有限的设备上运行本地模型的用户，可以重点观察缓存改动；实际收益仍取决于具体硬件和模型。",
+      "en": "Facts: llama.cpp v1.3.0 adds support for models including Aion Instruct, GLM-5.4, MiniCPM-o 5.5 and Granite Docling V2. Its MoE cache gains a disk-backed host tier, warmup and automatic fitting, and the server adds a persistent disk prompt cache with size and minimum-token controls. The release also replaces std::regex with a dedicated BPE pre-tokenizer engine and updates ggml to v1.4.0. Our editorial view: Users running local models on memory-constrained devices may want to watch the caching changes; actual gains will depend on the hardware and model."
+    },
+    {
+      "index": "02",
+      "label": "多模态 / Multimodal",
+      "source": "vLLM-Omni · GitHub Release",
+      "date": "2026.12.31 17:51:10 · 北京时间 / UTC+8",
+      "publishedAt": "2026-12-31T09:51:10Z",
+      "zhTitle": "vLLM-Omni v0.36.0 加入实时转写、同声翻译和交互视频",
+      "enTitle": "vLLM-Omni v0.36.0 brings live transcription, simultaneous translation and interactive video",
+      "href": "https://github.com/vllm-project/vllm-omni/releases/tag/v0.36.0",
+      "zh": "事实：vLLM-Omni v0.36.0 新增对 MiniCPM-o 5.5 的实验性支持，以及基于 Vidu S3 的交互式视频生成与编辑。Realtime API 新增实时转写、同声翻译和音乐伴奏。该版本统一采用 Model Runner V2，并加入 Python 3.14 支持；同时移除了 /v1/duplex WebSocket 别名，要求改用 /v1/realtime?duplex=1。 编者判断：功能扩展有助于把多种实时交互放进同一套服务，但现有部署升级前需要检查已移除的接口。",
+      "en": "Facts: vLLM-Omni v0.36.0 adds experimental support for MiniCPM-o 5.5 and interactive video generation and editing with Vidu S3. Its Realtime API gains live transcription, simultaneous translation and music accompaniment. The release standardizes on Model Runner V2 and adds Python 3.14 support. It also removes the /v1/duplex WebSocket alias, directing users to /v1/realtime?duplex=1. Our editorial view: The expanded feature set helps bring several kinds of real-time interaction into one serving system, but existing deployments should check removed interfaces before upgrading."
+    },
+    {
+      "index": "03",
+      "label": "本地创作 / Local creation",
+      "source": "Unsloth · GitHub Release",
+      "date": "2026.12.31 21:18:42 · 北京时间 / UTC+8",
+      "publishedAt": "2026-12-31T13:18:42Z",
+      "zhTitle": "Unsloth 加快 Qwen4 提示处理，并延长小显存设备上的对话上下文",
+      "enTitle": "Unsloth speeds up Qwen4 prompt processing and extends chat context on smaller GPUs",
+      "href": "https://github.com/unslothai/unsloth/releases/tag/v0.1.945-beta",
+      "zh": "事实：Unsloth v0.1.945-beta 是对 Unsloth Creative Studio 的后续更新，包含 350 多项改进和修复。发布说明称，Qwen4 读取提示的速度在 12 GB NVIDIA GPU 上最高提升至原来的 1.45 倍，在 M5 Mac 上最高为 1.4 倍；12 GB NVIDIA GPU 上的 Qwen4 上下文最高从 32K 增至 131K。新版本还支持合并多个视频，并为本地 API 等多个来源的模型增加用量追踪。 编者判断：这些性能数字来自项目方，且给出的是最高值；该版本名称带有 beta，生产环境使用者宜先测试。",
+      "en": "Facts: Unsloth v0.1.945-beta follows up on Unsloth Creative Studio with more than 350 improvements and fixes. According to the release notes, Qwen4 reads prompts up to 1.45 times as fast on 12 GB NVIDIA GPUs and up to 1.4 times as fast on M5 Macs. Qwen4 context on 12 GB NVIDIA GPUs rises to as much as 131K from 32K. The release also lets users join multiple videos and adds usage tracking for the local API and models from several other providers. Our editorial view: These performance figures come from the project and are stated as maximums. The version name includes beta, so production users should test it first."
+    },
+    {
+      "index": "04",
+      "label": "推理服务 / Inference serving",
+      "source": "Xorbits Inference · GitHub Release",
+      "date": "2026.12.31 10:02:00 · 北京时间 / UTC+8",
+      "publishedAt": "2026-12-31T02:02:00Z",
+      "zhTitle": "Xorbits Inference 5.2.0 在升级和副本变化时保留可复用的 KV 缓存",
+      "enTitle": "Xorbits Inference 5.2.0 preserves reusable KV caches across upgrades and replica changes",
+      "href": "https://github.com/xorbitsai/inference/releases/tag/v5.2.0",
+      "zh": "事实：Xorbits Inference 5.2.0 使受支持的 Xavier 部署能够在 vLLM、SGLang 和 TensorRT-LLM 副本变化时保留可复用的前缀 KV 缓存；兼容的 vLLM 和 SGLang 原地升级也能复用 GPU 上的 KV 缓存。该版本还通过 MiniCPM-o 4.5 和 AmphionLive 1.0 提供原生全双工语音交互，默认的独立 Docker Compose 部署则内置了 Prometheus 和 Grafana。 编者判断：缓存复用针对的是运维过程中的重复计算；由于仅限受支持的部署，升级前应核对兼容条件。",
+      "en": "Facts: Xorbits Inference 5.2.0 lets supported Xavier deployments retain reusable prefix KV caches across vLLM, SGLang and TensorRT-LLM replica changes. Compatible in-place vLLM and SGLang upgrades can also reuse GPU KV caches. The release adds native full-duplex voice interaction with MiniCPM-o 4.5 and AmphionLive 1.0, and its default standalone Docker Compose deployment bundles Prometheus and Grafana. Our editorial view: Cache reuse addresses repeated computation during operations. Because it is limited to supported deployments, operators should check compatibility before upgrading."
+    },
+    {
+      "index": "05",
+      "label": "可观测性 / Observability",
+      "source": "Langfuse · GitHub Release",
+      "date": "2026.12.31 22:43:20 · 北京时间 / UTC+8",
+      "publishedAt": "2026-12-31T14:43:20Z",
+      "zhTitle": "Langfuse v4.108.0 按轮次显示会话的 token 数和费用",
+      "enTitle": "Langfuse v4.108.0 shows token counts and costs for each session turn",
+      "href": "https://github.com/langfuse/langfuse/releases/tag/v4.108.0",
+      "zh": "事实：Langfuse v4.108.0 在会话的轮次分隔处显示每一轮的 token 数和费用。该版本修复了事件行选择时按 trace_id 和 observation_id 关联 scores_agg 的问题，并让 Playground 能够显示流式运行中模型提供方返回的错误。API 密钥列表也新增了跨字段和按权限名称搜索的功能。 编者判断：按轮次展示消耗，便于开发者找出多轮对话中成本较高的环节。",
+      "en": "Facts: Langfuse v4.108.0 shows per-turn token counts and costs on session turn dividers. It fixes how scores_agg is joined on trace_id and observation_id during event row selection, and makes the Playground surface provider errors from streaming runs. The API key list can now also be searched across fields and by permission name. Our editorial view: Showing consumption per turn makes it easier for developers to identify costly stages in multi-turn conversations."
+    }
+  ]
+};
+
 export const issue116: Issue = {
   "number": "116",
   "date": "2026-12-31",
