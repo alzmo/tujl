@@ -1,3 +1,77 @@
+export const issue118: Issue = {
+  "number": "118",
+  "date": "2027-01-02",
+  "readingTime": "约 6 分钟",
+  "windowStart": "2027-01-01T01:55:00Z",
+  "windowEnd": "2027-01-02T01:55:00Z",
+  "heading": "新年第二天：开发工具、本地推理与生成一致性",
+  "noteTitle": "事实与判断分开",
+  "noteZh": "本期收录北京时间 2027 年1月1日09:55之后至 2027 年1月2日09:55（含）期间发布的五则 AI 技术更新。时间均以各项目 GitHub 发布记录的 published_at 为准，并与往期来源链接核对，未重复使用。每则将发布方披露的事实与编者判断分开。",
+  "noteEn": "This edition covers five AI technology updates released after 09:55 Beijing time on January 1, 2027, and up to and including 09:55 on January 2, 2027. Times are based on the published_at field of each project's GitHub release, and none of these source links appeared in previous editions. Each item separates what the publisher reported from our editorial judgment.",
+  "stories": [
+    {
+      "index": "01",
+      "label": "开发工具 / Developer tools",
+      "source": "MCP Inspector · GitHub Release",
+      "date": "2027.01.02 08:00:59 · 北京时间 / UTC+8",
+      "publishedAt": "2027-01-02T00:00:59Z",
+      "zhTitle": "MCP Inspector 2.22.0 限制响应大小并停止支持 v1",
+      "enTitle": "MCP Inspector 2.22.0 limits response sizes and ends v1 support",
+      "href": "https://github.com/modelcontextprotocol/inspector/releases/tag/2.22.0",
+      "zh": "事实：MCP Inspector 2.22.0 限制单次 HTTP 响应在内存中保存的数据量。默认情况下，成功响应或流事件上限为 16 MB，错误响应、授权响应和 Server Card 响应上限为 4 MB，均按解压后的字节计算。Web 客户端还会限制服务器返回的 JSON 的格式化深度。Inspector v1 已于 2027 年 1 月 1 日停止维护，最后一个 v1 版本 1.0.11 不再获得包括安全修复在内的任何修复。 编者判断：仍在使用 v1 的开发者应优先迁移到 v2；需要处理较大响应的用户，可按实际需求调整上限。",
+      "en": "Facts: MCP Inspector 2.22.0 limits how much of a single HTTP response it holds in memory. By default, a successful response or stream event is limited to 16 MB, while error, authorization and Server Card responses are limited to 4 MB, counted after decompression. The web client also limits how deeply it formats JSON returned by a server. Inspector v1 reached end of life on January 1, 2027; its final release, 1.0.11, no longer receives any fixes, including security fixes. Our editorial view: Developers still using v1 should prioritize migrating to v2, and those handling larger responses can adjust the limit to their needs."
+    },
+    {
+      "index": "02",
+      "label": "本地推理 / Local inference",
+      "source": "Strata · GitHub Release",
+      "date": "2027.01.02 03:27:33 · 北京时间 / UTC+8",
+      "publishedAt": "2027-01-01T19:27:33Z",
+      "zhTitle": "Strata 0.2.49 更新多款本地模型引擎并新增桌面功能",
+      "enTitle": "Strata 0.2.49 updates local model engines and adds desktop features",
+      "href": "https://github.com/Niko1221/Strata/releases/tag/v0.2.49",
+      "zh": "事实：本地 AI 应用 Strata 发布 0.2.49，引擎与 Control 版本为 0.1.101。该版本围绕 Meta Muse-Glimmer 1.5 30B 和 Inkling-2-Mini，重新构建了面向 NVIDIA、AMD Radeon、Intel Arc 和 Apple Silicon 的多款模型引擎包，并称修复了 v0.2.48 中已报告的 Qwen4 和 NemoChonk 回归问题。桌面应用新增 31 项改进，界面新增意大利语、瑞典语和阿拉伯语。 编者判断：这次更新覆盖较广的本地硬件；发布说明中的加速幅度来自项目方，实际表现仍需在自己的设备上验证。",
+      "en": "Facts: Strata, a local AI application, released 0.2.49 with engine and Control version 0.1.101. Centered on Meta Muse-Glimmer 1.5 30B and Inkling-2-Mini, the release rebuilds several model engine packages for NVIDIA, AMD Radeon, Intel Arc and Apple Silicon, and says it fixes the Qwen4 and NemoChonk regressions reported in v0.2.48. The desktop app gains 31 improvements, and its interface adds Italian, Swedish and Arabic. Our editorial view: This update covers a broad range of local hardware. The speed improvements in the release notes come from the project itself, and actual performance still needs to be checked on one's own device."
+    },
+    {
+      "index": "03",
+      "label": "计算机视觉 / Computer vision",
+      "source": "Ultralytics · GitHub Release",
+      "date": "2027.01.02 02:50:03 · 北京时间 / UTC+8",
+      "publishedAt": "2027-01-01T18:50:03Z",
+      "zhTitle": "Ultralytics 8.4.272 保留部分清晰训练图像，提高边界框解码精度",
+      "enTitle": "Ultralytics 8.4.272 keeps some training images sharp and improves box decoding precision",
+      "href": "https://github.com/ultralytics/ultralytics/releases/tag/v8.4.272",
+      "zh": "事实：Ultralytics 8.4.272 在配置的 scale 范围包含 1.0 时，让四分之一的训练图像保持不缩放、不旋转，只按整像素平移，以避免插值造成的模糊。非导出推理中，即使模型以 FP16 运行，边界框也改用 FP32 解码。PyTorch CPU 推理在受支持的 Apple Silicon 系统上会自动使用 channels-last；项目方表示性能提升因模型而异。此外，RT-DETR 训练禁用了编译。 编者判断：这些改动值得关注小目标检测和本地 CPU 推理的用户测试，训练数据分布的变化也应在重新训练时加以评估。",
+      "en": "Facts: When the configured scale range includes 1.0, Ultralytics 8.4.272 keeps one in four training images unscaled and unrotated, shifting them only by whole pixels to avoid interpolation blur. In non-export inference, bounding boxes are now decoded in FP32 even when the model runs in FP16. PyTorch CPU inference automatically uses channels-last on supported Apple Silicon systems; the project says gains vary by model. Compilation is also disabled for RT-DETR training. Our editorial view: Users concerned with small-object detection and local CPU inference may want to test these changes, and the change in training-data distribution should be evaluated when retraining."
+    },
+    {
+      "index": "04",
+      "label": "视频生成 / Video generation",
+      "source": "ltx-2-mlx · GitHub Release",
+      "date": "2027.01.01 22:29:54 · 北京时间 / UTC+8",
+      "publishedAt": "2027-01-01T14:29:54Z",
+      "zhTitle": "ltx-2-mlx 0.19.4 修复预览影响视频生成结果的问题",
+      "enTitle": "ltx-2-mlx 0.19.4 stops previews from changing generated video",
+      "href": "https://github.com/dgrauet/ltx-2-mlx/releases/tag/v0.19.4",
+      "zh": "事实：ltx-2-mlx 0.19.4 修复了开启分步预览时影响渲染结果的问题。使用 --stepwise-image-output-dir 或 pipeline.stepwise 的蒸馏版 LTX-2.5 渲染，现在得到的视频和音频与不开启预览时完全相同；ic-lora 使用 euler_ancestral_cfg_pp 采样器时也是如此。因此，相同种子和设置下，带预览的结果可能与 0.19.3 不同。不开启预览的渲染不变。项目方说明尚未用真实渲染检查 --dfr、q8 和 bf16 包。 编者判断：依赖预览反复调试生成结果的用户可以升级，但此前保存的带预览结果可能无法原样复现。",
+      "en": "Facts: ltx-2-mlx 0.19.4 fixes an issue in which stepwise previews affected rendered output. Distilled LTX-2.5 renders using --stepwise-image-output-dir or pipeline.stepwise now produce exactly the same video and audio as renders without previews; the same applies to ic-lora with the euler_ancestral_cfg_pp sampler. With the same seed and settings, renders with previews may therefore differ from 0.19.3. Renders without previews are unchanged. The project says it has not checked --dfr or the q8 and bf16 packs with real renders. Our editorial view: Users who rely on previews while iterating on generations can upgrade, though previously saved results made with previews may not be reproducible exactly."
+    },
+    {
+      "index": "05",
+      "label": "编程智能体 / Coding agents",
+      "source": "Qwen Code · GitHub Release",
+      "date": "2027.01.01 15:03:35 · 北京时间 / UTC+8",
+      "publishedAt": "2027-01-01T07:03:35Z",
+      "zhTitle": "Qwen Code v0.36.0 增加推理强度控制与后台命令功能",
+      "enTitle": "Qwen Code v0.36.0 adds reasoning controls and background commands",
+      "href": "https://github.com/QwenLM/qwen-code/releases/tag/v0.36.0",
+      "zh": "事实：Qwen Code v0.36.0 为托管会话增加推理强度控制，用户可在输入区预览和切换推理强度，或开关思考模式。托管会话在工具重试访问繁忙的工作区挂载时，会显示等待状态和已用时间。使用无法识别的选项，或读取工作区和产品目录之外路径的只读 Shell 命令，现在需要批准。外部 Workers 默认启用后台 Shells 和 Monitors，支持保存输出、取消，并在服务器重启后继续保留。发布说明称没有已知的破坏性变更。 编者判断：这些功能让智能体的等待状态和执行过程更清楚；后台命令默认启用，管理员升级后宜核对相关权限设置。",
+      "en": "Facts: Qwen Code v0.36.0 adds reasoning effort controls to managed sessions, allowing users to preview and switch reasoning strength or toggle thinking in the composer. When a tool retries a busy workspace mount, managed sessions show a waiting message and elapsed time. Read-only shell commands now require approval if they use unrecognized options or read paths outside the workspace and product directories. External Workers enable background Shells and Monitors by default, with saved output, cancellation and survival across server restarts. The release notes report no known breaking changes. Our editorial view: These features make an agent's waiting state and execution clearer; because background commands are enabled by default, administrators should review the relevant permission settings after upgrading."
+    }
+  ]
+};
+
 export const issue117: Issue = {
   "number": "117",
   "date": "2027-01-01",
